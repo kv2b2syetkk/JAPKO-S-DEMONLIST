@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAPKO'S DEMONLIST</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101410;color:#eee;font-family:Arial,sans-serif}
+header{background:#17251a;padding:25px 6%;border-bottom:2px solid #65d47a}
+.logo{font-size:27px;font-weight:900;color:#75e58b}
+header p{color:#aab8ac}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}
+nav button{background:none;border:0;color:#ddd;font-size:15px;cursor:pointer;padding:9px}
+nav button.active{color:#79e88f;border-bottom:2px solid #79e88f}
+main{max-width:1000px;margin:auto;padding:25px 16px}
+h1{font-size:26px}
+h2{color:#80e596}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat,.panel{background:#1b241d;border:1px solid #303d32;border-radius:12px;padding:17px}
+.stat strong{font-size:25px;color:#7ce792}
+.stat span{display:block;color:#aab6ab;font-size:13px;margin-top:5px}
+input{width:100%;padding:13px;background:#1b241d;border:1px solid #405344;border-radius:8px;color:white;margin:15px 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 9px;border-bottom:1px solid #303b32}
+th{color:#83df96}
+tr:hover{background:#202b22}
+.rank{color:#82e695;font-weight:bold}
+.name{font-weight:bold}
+.difficulty{color:#f18a8a}
+.tag{color:#9ecca6;font-size:12px}
+.page{display:none}
+.page.active{display:block}
+.card{background:#1b241d;border:1px solid #303d32;border-radius:10px;padding:15px;margin:10px 0}
+footer{text-align:center;padding:35px;color:#718174}
+button{cursor:pointer}
+@media(max-width:500px){
+.stats{grid-template-columns:1fr}
+th,td{padding:10px 5px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🍏 JAPKO'S DEMONLIST</div>
+<p>The hardest Geometry Dash levels. Ranked by the community.</p>
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('list',this)">Main List</button>
+<button onclick="showPage('players',this)">Players</button>
+<button onclick="showPage('records',this)">Records</button>
+</nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<h1>Welcome to JDL</h1>
+<p>Welcome to Japko's Demonlist, an unofficial Geometry Dash community ranking.</p>
+<div class="stats">
+<div class="stat"><strong id="total">5</strong><span>Demons listed</span></div>
+<div class="stat"><strong>150</strong><span>List positions planned</span></div>
+<div class="stat"><strong id="playerTotal">3</strong><span>Players</span></div>
+</div>
+<h2>Top 3 demons</h2>
+<div id="top"></div>
+</section>
+
+<section id="list" class="page">
+<h1>🏆 Main List</h1>
+<p>Browse the hardest demons in JDL.</p>
+<input id="search" placeholder="Search demons..." oninput="renderList()">
+<div class="panel" style="overflow-x:auto">
+<table>
+<thead><tr><th>#</th><th>Level</th><th>Creator</th><th>Difficulty</th></tr></thead>
+<tbody id="demonRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="players" class="page">
+<h1>👤 Player Profiles</h1>
+<div id="playerCards"></div>
+</section>
+
+<section id="records" class="page">
+<h1>📊 Records</h1>
+<p>Player achievements and completed demons.</p>
+<div id="recordCards"></div>
+</section>
+
+</main>
+
+<footer>
+JAPKO'S DEMONLIST © 2026<br>
+Unofficial Geometry Dash community project.
+</footer>
+
+<script>
+const demons=[
+{name:"Tidal Wave",creator:"OniLink",difficulty:"Extreme Demon"},
+{name:"Thinking Space",creator:"Atomic",difficulty:"Extreme Demon"},
+{name:"Silent Clubstep",creator:"TheRealSailent",difficulty:"Extreme Demon"},
+{name:"Acheron",creator:"Ryamu",difficulty:"Extreme Demon"},
+{name:"Slaughterhouse",creator:"Icedcave",difficulty:"Extreme Demon"}
+];
+
+const players=[
+{name:"Japko",points:0,completed:0},
+{name:"Player 2",points:0,completed:0},
+{name:"Player 3",points:0,completed:0}
+];
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+function renderList(){
+const q=document.getElementById('search').value.toLowerCase();
+document.getElementById('demonRows').innerHTML=demons
+.filter(d=>d.name.toLowerCase().includes(q)||d.creator.toLowerCase().includes(q))
+.map((d,i)=>`<tr><td class="rank">#${demons.indexOf(d)+1}</td><td class="name">${d.name}</td><td>${d.creator}</td><td class="difficulty">${d.difficulty}</td></tr>`).join('');
+}
+
+function renderHome(){
+document.getElementById('top').innerHTML=demons.slice(0,3).map((d,i)=>`
+<div class="card"><span class="rank">#${i+1}</span> <b>${d.name}</b><br><span class="tag">${d.difficulty}</span></div>`).join('');
+}
+
+function renderPlayers(){
+document.getElementById('playerCards').innerHTML=players.map(p=>`
+<div class="card"><h3>${p.name}</h3>Points: ${p.points}<br>Completed demons: ${p.completed}</div>`).join('');
+}
+
+function renderRecords(){
+document.getElementById('recordCards').innerHTML=
+'<div class="card">No verified records yet. Records will appear here.</div>';
+}
+
+document.getElementById('total').textContent=demons.length;
+document.getElementById('playerTotal').textContent=players.length;
+renderList();
+renderHome();
+renderPlayers();
+renderRecords();
+</script>
+</body>
+</html>
