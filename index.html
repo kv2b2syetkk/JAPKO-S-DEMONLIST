@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAPKO'S DEMONLIST</title>
 
+<link href="https://fonts.cdnfonts.com/css/pusab" rel="stylesheet">
+
 <style>
 * {
   box-sizing: border-box;
@@ -15,18 +17,16 @@
 
 :root {
   --red: #ed2639;
-  --dark-red: #a91626;
-  --bg: #090909;
+  --dark: #090909;
   --panel: #151515;
-  --panel2: #1d1d1d;
-  --text: #f5f5f5;
-  --muted: #999;
+  --text: #fff;
+  --muted: #aaa;
 }
 
 body {
-  background: var(--bg);
+  background: var(--dark);
   color: var(--text);
-  font-family: Arial, sans-serif;
+  font-family: 'Pusab', sans-serif;
 }
 
 header {
@@ -55,19 +55,15 @@ header {
   justify-content: center;
   align-items: center;
   font-size: 25px;
-  font-weight: 900;
 }
 
 .logo h1 {
-  font-size: 21px;
-  letter-spacing: 1px;
+  font-size: 19px;
 }
 
 .logo p {
   color: var(--red);
   font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
   margin-top: 4px;
 }
 
@@ -82,10 +78,10 @@ nav button {
   border: none;
   color: #aaa;
   padding: 11px 14px;
-  font-weight: bold;
   cursor: pointer;
   border-radius: 8px;
-  transition: .2s;
+  font-family: inherit;
+  font-size: 12px;
 }
 
 nav button:hover,
@@ -116,11 +112,9 @@ main {
   margin-bottom: 25px;
 }
 
-.hero .tag {
+.tag {
   color: var(--red);
   font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
   margin-bottom: 15px;
 }
 
@@ -135,7 +129,8 @@ main {
 
 .hero p {
   color: #aaa;
-  line-height: 1.6;
+  line-height: 1.7;
+  font-size: 13px;
 }
 
 .section-title {
@@ -169,7 +164,7 @@ main {
 
 .stat p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .level-list {
@@ -201,7 +196,6 @@ main {
 .rank {
   color: var(--red);
   font-size: 21px;
-  font-weight: 900;
   min-width: 35px;
 }
 
@@ -216,12 +210,12 @@ main {
 
 .level-info p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .points {
   color: var(--red);
-  font-weight: bold;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -234,7 +228,7 @@ main {
   border-radius: 10px;
   outline: none;
   margin-bottom: 18px;
-  font-size: 14px;
+  font-family: inherit;
 }
 
 .search:focus {
@@ -254,7 +248,7 @@ main {
   padding: 22px;
 }
 
-.player-card .avatar {
+.avatar {
   background: #301116;
   color: var(--red);
   width: 45px;
@@ -264,13 +258,12 @@ main {
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  font-weight: bold;
   margin-bottom: 14px;
 }
 
 .player-card p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   margin-top: 7px;
 }
 
@@ -294,14 +287,12 @@ main {
 
 .discord-section p {
   color: #aaa;
-  font-size: 13px;
+  font-size: 11px;
 }
 
-.discord-section .small-title {
+.small-title {
   color: var(--red);
   font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 3px;
 }
 
 .discord-button {
@@ -311,12 +302,11 @@ main {
   padding: 13px 22px;
   border-radius: 10px;
   font-size: 12px;
-  font-weight: bold;
   transition: .2s;
 }
 
 .discord-button:hover {
-  background: var(--dark-red);
+  background: #a91626;
   transform: translateY(-2px);
 }
 
@@ -324,12 +314,12 @@ footer {
   text-align: center;
   padding: 28px 15px;
   color: #666;
-  font-size: 11px;
+  font-size: 10px;
   border-top: 1px solid #222;
   margin-top: 40px;
 }
 
-/* LEVEL DETAILS WINDOW */
+/* LEVEL MODAL */
 
 .modal {
   display: none;
@@ -393,7 +383,7 @@ footer {
 
 .modal-subtitle {
   color: #aaa;
-  font-size: 13px;
+  font-size: 12px;
   margin-bottom: 20px;
 }
 
@@ -406,23 +396,17 @@ footer {
 .modal-table td {
   border: 1px solid #333;
   padding: 13px 10px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .modal-table td:first-child {
   color: var(--red);
-  font-weight: bold;
   width: 40%;
-}
-
-.modal-table td:last-child {
-  color: white;
 }
 
 .youtube-link {
   color: var(--red);
   text-decoration: none;
-  font-weight: bold;
 }
 
 .youtube-link:hover {
@@ -437,11 +421,7 @@ footer {
   padding: 12px 20px;
   width: 100%;
   cursor: pointer;
-  font-weight: bold;
-}
-
-.close-button:hover {
-  background: var(--dark-red);
+  font-family: inherit;
 }
 
 @media(max-width:600px) {
@@ -485,7 +465,7 @@ footer {
   }
 
   .points {
-    font-size: 11px;
+    font-size: 10px;
   }
 }
 </style>
@@ -512,8 +492,6 @@ footer {
 
 <main>
 
-<!-- HOME -->
-
 <section class="page active" id="home">
 
   <div class="hero">
@@ -527,7 +505,7 @@ footer {
 
   <div class="stats">
     <div class="stat">
-      <h3 id="levelCount">5</h3>
+      <h3>5</h3>
       <p>DEMONS LISTED</p>
     </div>
     <div class="stat">
@@ -552,14 +530,13 @@ footer {
   </div>
 
   <h2 class="section-title">LATEST <span>NEWS</span></h2>
+
   <div class="player-card">
     <h3>Welcome to JAPKO'S DEMONLIST!</h3>
     <p>Check out the main list, players and records.</p>
   </div>
 
 </section>
-
-<!-- MAIN LIST -->
 
 <section class="page" id="list">
 
@@ -624,8 +601,6 @@ footer {
   </div>
 </section>
 
-<!-- PLAYERS -->
-
 <section class="page" id="players">
 
   <h2 class="section-title">PLAYER <span>PROFILES</span></h2>
@@ -653,8 +628,6 @@ footer {
   </div>
 </section>
 
-<!-- RECORDS -->
-
 <section class="page" id="records">
 
   <h2 class="section-title">PLAYER <span>RECORDS</span></h2>
@@ -665,8 +638,6 @@ footer {
   </div>
 
 </section>
-
-<!-- DISCORD -->
 
 <section class="discord-section">
   <div>
@@ -690,8 +661,6 @@ footer {
 <footer>
   JAPKO'S DEMONLIST © 2026 · JDL
 </footer>
-
-<!-- LAST HOUR WINDOW -->
 
 <div class="modal" id="lastHourModal"
   onclick="closeOutside(event)">
@@ -723,12 +692,16 @@ footer {
       </tr>
 
       <tr>
+        <td>ID</td>
+        <td>---</td>
+      </tr>
+
+      <tr>
         <td>VIDEO</td>
         <td>
           <a
             class="youtube-link"
-            id="lastHourYoutube"
-            href="#"
+            href="https://youtu.be/dQw4w9WgXcQ?is=KYHiOAceWTMaKub-"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -746,13 +719,6 @@ footer {
 
 <script>
 
-// CHANGE YOUR LINKS HERE
-
-const YOUTUBE_LINK = "https://youtu.be/dQw4w9WgXcQ?is=KYHiOAceWTMaKub-";
-const DISCORD_LINK = "https://discord.gg/YHWuVY8QX";
-
-// Navigation
-
 function showPage(pageId, button) {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
@@ -768,8 +734,6 @@ function showPage(pageId, button) {
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-
-// Last Hour window
 
 function openLastHour() {
   document.getElementById("lastHourModal")
@@ -787,27 +751,6 @@ function closeOutside(event) {
   }
 }
 
-// YouTube link
-
-document.getElementById("lastHourYoutube").href =
-  YOUTUBE_LINK === "YOUR_YOUTUBE_LINK" ? "#" : YOUTUBE_LINK;
-
-document.getElementById("lastHourYoutube").addEventListener(
-  "click",
-  function(event) {
-    if (YOUTUBE_LINK === "https://youtu.be/dQw4w9WgXcQ?is=KYHiOAceWTMaKub-") {
-      event.preventDefault();
-      alert("YouTube link has not been added yet.");
-    }
-  }
-);
-
-// Discord link
-
-document.querySelector(".discord-button").href = DISCORD_LINK;
-
-// Level search
-
 function filterLevels() {
   const search = document.getElementById("levelSearch")
     .value.toLowerCase();
@@ -817,8 +760,6 @@ function filterLevels() {
     level.style.display = name.includes(search) ? "flex" : "none";
   });
 }
-
-// Close modal with ESC
 
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") {
